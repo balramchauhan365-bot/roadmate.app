@@ -1,0 +1,99 @@
+import React, { useCallback, useEffect, useState } from "react";
+import { ActivityIndicator, Alert, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { C, statusTone } from "./theme";
+import { api, rows } from "./api";
+
+export const Btn = ({ title, onPress, kind = "primary", disabled, style }) => (
+  <Pressable onPress={onPress} disabled={disabled} style={({ pressed }) => [s.btn, kind === "primary" && { backgroundColor: C.primary }, kind === "gold" && { backgroundColor: C.gold }, kind === "ghost" && { backgroundColor: "#fff", borderWidth: 1, borderColor: C.line }, kind === "danger" && { backgroundColor: C.bad }, (disabled || pressed) && { opacity: 0.6 }, style]}>
+    <Text style={[s.btnT, kind === "ghost" && { color: C.ink }, kind === "gold" && { color: C.ink }]}>{title}</Text>
+  </Pressable>
+);
+
+export const Badge = ({ value }) => (
+  <View style={[s.badge, { backgroundColor: statusTone(value) + "22" }]}>
+    <Text style={[s.badgeT, { color: statusTone(value) }]}>{String(value || "—").replace(/_/g, " ")}</Text>
+  </View>
+);
+
+export const Card = ({ children, style, onPress }) =>
+  onPress ? <Pressable onPress={onPress} style={[s.card, style]}>{children}</Pressable> : <View style={[s.card, style]}>{children}</View>;
+
+export const Field = ({ label, ...p }) => (
+  <View style={{ marginBottom: 12 }}>
+    <Text style={s.label}>{label}</Text>
+    <TextInput placeholderTextColor="#9AA7B3" autoCapitalize="none" style={s.input} {...p} />
+  </View>
+);
+
+export const Empty = ({ title, text }) => (
+  <View style={{ alignItems: "center", padding: 32 }}>
+    <Text style={{ fontSize: 16, fontWeight: "700", color: C.ink }}>{title}</Text>
+    {!!text && <Text style={{ color: C.muted, textAlign: "center", marginTop: 6 }}>{text}</Text>}
+  </View>
+);
+
+export const Spinner = () => <View style={{ padding: 40 }}><ActivityIndicator color={C.primary} size="large" /></View>;
+
+export const Title = ({ children, sub }) => (
+  <View style={{ marginBottom: 12 }}>
+    <Text style={{ fontSize: 24, fontWeight: "800", color: C.ink }}>{children}</Text>
+    {!!sub && <Text style={{ color: C.muted, marginTop: 2 }}>{sub}</Text>}
+  </View>
+);
+
+export const Route = ({ from, to }) => (
+  <Text style={{ fontSize: 17, fontWeight: "800", color: C.ink }}>{from || "Pickup"}  →  {to || "Drop"}</Text>
+);
+
+export const Meta = ({ children }) => <Text style={{ color: C.muted, marginTop: 3 }}>{children}</Text>;
+
+// Safe-area friendly scroll screen with pull to refresh
+export function Page({ children, onRefresh, refreshing }) {
+  return (
+    <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={{ padding: 16, paddingBottom: 40 }}
+      refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} /> : undefined}>
+      {children}
+    </ScrollView>
+  );
+}
+
+// Loads a list endpoint; returns [data, reload, refreshing, error]
+export function useList(path, query) {
+  const [data, setData] = useState(null);
+  const [err, setErr] = useState("");
+  const [refreshing, setRefreshing] = useState(false);
+  const key = JSON.stringify(query || {});
+  const load = useCallback(async () => {
+    try { setErr(""); setData(rows(await api(path, { query: query ? { limit: 100, ...query } : { limit: 100 } }))); }
+    catch (e) { setErr(e.message); setData((d) => d || []); }
+  }, [path, key]);
+  useEffect(() => { load(); }, [load]);
+  const refresh = async () => { setRefreshing(true); await load(); setRefreshing(false); };
+  return [data, load, refresh, refreshing, err];
+}
+
+export function ListScreen({ path, query, render, emptyTitle, emptyText, header }) {
+  const [data, , refresh, refreshing, err] = useList(path, query);
+  if (!data) return <Spinner />;
+  return (
+    <FlatList style={{ backgroundColor: C.bg }} contentContainerStyle={{ padding: 16, paddingBottom: 40 }} data={data}
+      keyExtractor={(i, n) => String(i.id ?? n)} refreshing={refreshing} onRefresh={refresh}
+      ListHeaderComponent={<>{header}{!!err && <Text style={s.err}>{err}</Text>}</>}
+      ListEmptyComponent={<Empty title={emptyTitle || "Nothing here yet"} text={emptyText} />}
+      renderItem={({ item }) => render(item)} />
+  );
+}
+
+export const confirm = (msg, yes) => Alert.alert("Confirm", msg, [{ text: "No", style: "cancel" }, { text: "Yes", onPress: yes }]);
+export const toast = (msg) => Alert.alert(msg);
+
+const s = StyleSheet.create({
+  btn: { paddingVertical: 13, paddingHorizontal: 16, borderRadius: 12, alignItems: "center", marginTop: 8 },
+  btnT: { color: "#fff", fontWeight: "700", fontSize: 15 },
+  badge: { paddingHorizontal: 10, paddingVertical: 3, borderRadius: 99 },
+  badgeT: { fontSize: 11, fontWeight: "800" },
+  card: { backgroundColor: C.card, borderRadius: 14, padding: 14, marginBottom: 12, borderWidth: 1, borderColor: C.line },
+  label: { fontWeight: "600", color: C.ink, marginBottom: 5 },
+  input: { backgroundColor: "#fff", borderWidth: 1, borderColor: C.line, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 11, fontSize: 16, color: C.ink },
+  err: { color: C.bad, backgroundColor: "#FDECEC", padding: 10, borderRadius: 8, marginBottom: 10 },
+});

@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Roadmate",
+    "slug": "roadmate",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon-roadmate.png",
+    "userInterfaceStyle": "light",
+    "splash": { "image": "./assets/icon-roadmate.png", "resizeMode": "contain", "backgroundColor": "#0B3D5C" },
+    "ios": { "supportsTablet": false, "bundleIdentifier": "com.roadmate.app", "infoPlist": { "NSCameraUsageDescription": "Proof of delivery ki photo lene ke liye", "NSPhotoLibraryUsageDescription": "Proof of delivery photo chunne ke liye" } },
+    "android": { "package": "com.roadmate.app", "adaptiveIcon": { "backgroundColor": "#0B3D5C", "foregroundImage": "./assets/icon-roadmate.png" } },
+    "plugins": ["expo-secure-store", "expo-image-picker", "expo-document-picker"]
+  }
+}
