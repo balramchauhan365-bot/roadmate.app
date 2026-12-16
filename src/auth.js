@@ -1,6 +1,7 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import * as SecureStore from "expo-secure-store";
 import { api, loadToken, saveToken, setUnauthorizedHandler } from "./api";
+import { unregisterPush } from "./push";
 
 const Ctx = createContext(null);
 export const useAuth = () => useContext(Ctx);
@@ -9,10 +10,16 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [ready, setReady] = useState(false);
 
+  const loggingOut = useRef(false);
   const logout = useCallback(async () => {
+    if (loggingOut.current) return;
+    loggingOut.current = true;
+    // stop phone notifications for this account (never wait more than 3 seconds)
+    await Promise.race([unregisterPush(), new Promise((r) => setTimeout(r, 3000))]);
     await saveToken(null);
     try { await SecureStore.deleteItemAsync("rm_user"); } catch {}
     setUser(null);
+    loggingOut.current = false;
   }, []);
 
   useEffect(() => {
