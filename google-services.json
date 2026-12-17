@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "285282808100",
+    "project_id": "roadmate-83a13",
+    "storage_bucket": "roadmate-83a13.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:285282808100:android:01f2f135eafe34088103b1",
+        "android_client_info": {
+          "package_name": "com.roadmate.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxAymwBRwnCofvCYtSgNjWshsvAhAbQzs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
