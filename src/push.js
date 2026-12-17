@@ -6,11 +6,12 @@
 import { useEffect, useState } from "react";
 import { Linking, Platform } from "react-native";
 import Constants from "expo-constants";
+import { isRunningInExpoGo } from "expo";
 import * as Device from "expo-device";
 import * as SecureStore from "expo-secure-store";
 import { api } from "./api";
 
-export const inExpoGo = Constants.executionEnvironment === "storeClient";
+export const inExpoGo = isRunningInExpoGo() || Constants.executionEnvironment === "storeClient";
 let N = null; // expo-notifications, loaded only outside Expo Go
 function notif() {
   if (inExpoGo) return null;
@@ -69,10 +70,13 @@ export async function registerForPush() {
   setStatus({ state: "working", code: "", message: "", detail: "" });
   try {
     if (Platform.OS === "android") {
-      await Notifications.setNotificationChannelAsync("default", {
-        name: "Roadmate alerts", importance: Notifications.AndroidImportance.MAX,
-        vibrationPattern: [0, 250, 250, 250], lightColor: "#0B3D5C",
-      });
+      // A channel error must not stop the phone from registering.
+      try {
+        await Notifications.setNotificationChannelAsync("default", {
+          name: "Roadmate alerts", importance: Notifications.AndroidImportance.MAX,
+          vibrationPattern: [0, 250, 250, 250], lightColor: "#0B3D5C",
+        });
+      } catch (e) { console.warn("Notification channel:", e.message); }
     }
     let perm = await Notifications.getPermissionsAsync();
     if (perm.status !== "granted") perm = await Notifications.requestPermissionsAsync();
