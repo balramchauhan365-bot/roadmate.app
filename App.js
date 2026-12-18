@@ -13,7 +13,7 @@ import AuthScreen from "./src/screens/Auth";
 import { DriverHome, DriverLoads, DriverOffers, DriverTrips } from "./src/screens/Driver";
 import { OpsHome, OpsFreight, OpsAssignments, OpsTrips } from "./src/screens/Ops";
 import { More, Notifications } from "./src/screens/Common";
-import { ensureRegistered, getPushStatus, inExpoGo, listenForTaps, startPolling } from "./src/push";
+import { enableExpoGoLocal, ensureRegistered, getPushStatus, inExpoGo, listenForTaps, showLocalNotification, startPolling } from "./src/push";
 
 const Stack = createNativeStackNavigator();
 const navRef = createNavigationContainerRef();
@@ -77,9 +77,13 @@ function PushSetup() {
     if (!user) return undefined;
     const stops = [];
     // In-app banner: always on in Expo Go; in the real app it is only a back-up (when phone push is not working).
+    const showBanner = (n) => { setBanner(n); setTimeout(() => setBanner((b) => (b && b.id === n.id ? null : b)), 7000); };
+    if (inExpoGo) enableExpoGoLocal();
     stops.push(startPolling((n) => {
       if (!inExpoGo && getPushStatus().state === "on") return;
-      setBanner(n); setTimeout(() => setBanner((b) => (b && b.id === n.id ? null : b)), 7000);
+      // Expo Go on iPhone: real phone notification; if that is not possible, fall back to the in-app banner.
+      if (inExpoGo) { showLocalNotification(n).then((shown) => { if (!shown) showBanner(n); }); return; }
+      showBanner(n);
     }));
     if (!inExpoGo) {
       ensureRegistered();

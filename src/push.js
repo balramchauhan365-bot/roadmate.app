@@ -63,6 +63,39 @@ async function postTokenWithRetry(token) {
   throw last;
 }
 
+// ---- Expo Go on iPhone: local notifications ----
+// Remote push does not work in Expo Go, but LOCAL notifications do. While the app is open, every new
+// server notification is turned into a real phone notification here. (Real app: remote push is used.)
+let NL = null;
+function localNotif() {
+  if (!inExpoGo || Platform.OS !== "ios") return null;
+  if (!NL) {
+    NL = require("expo-notifications");
+    NL.setNotificationHandler({
+      handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false }),
+    });
+  }
+  return NL;
+}
+export async function enableExpoGoLocal() {
+  try {
+    const L = localNotif(); if (!L) return false;
+    let { status } = await L.getPermissionsAsync();
+    if (status !== "granted") ({ status } = await L.requestPermissionsAsync());
+    return status === "granted";
+  } catch (e) { console.warn("Local notifications:", e.message); return false; }
+}
+// Returns true if the phone notification was shown (so the in-app banner is not needed).
+export async function showLocalNotification(n) {
+  try {
+    const L = localNotif(); if (!L) return false;
+    const { status } = await L.getPermissionsAsync();
+    if (status !== "granted") return false;
+    await L.scheduleNotificationAsync({ content: { title: n.title || "Roadmate", body: n.message || "", data: { notification_id: n.id } }, trigger: null });
+    return true;
+  } catch (e) { console.warn("Local notification:", e.message); return false; }
+}
+
 export async function registerForPush() {
   const Notifications = notif();
   if (!Notifications) { setStatus({ state: "off", code: "expo-go", message: "Expo Go me phone notification nahi aati.", detail: "" }); return { ok: false, reason: "expo-go" }; }
