@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import { Text, View } from "react-native";
+import { Platform, Text, View } from "react-native";
 import { api, fmtDateTime } from "../api";
-import { ensureRegistered, inExpoGo, openPhoneSettings, usePushStatus } from "../push";
+import { enableExpoGoLocal, ensureRegistered, inExpoGo, openPhoneSettings, showLocalNotification, usePushStatus } from "../push";
 import { useAuth } from "../auth";
 import { Btn, Card, ListScreen, Meta, Page, Title, confirm, toast } from "../ui";
 import { C } from "../theme";
@@ -47,10 +47,25 @@ function PhoneNotifications() {
     setBusy(false);
   };
 
+  // Expo Go: remote push is not possible, but the iPhone can still show real phone notifications while the app is open.
+  const testLocal = async () => {
+    if (Platform.OS !== "ios") { toast("Android par Expo Go notification nahi dikha sakta. Roadmate ka APK install karo."); return; }
+    const granted = await enableExpoGoLocal();
+    if (!granted) { toast("iPhone me Expo Go ko notification allow nahi hai. Settings > Notifications > Expo Go > Allow Notifications."); return; }
+    const shown = await showLocalNotification({ title: "Roadmate test", message: "Agar ye dikh raha hai to is iPhone par notification sahi chal rahi hai." });
+    toast(shown ? "Test bheja. Upar notification dikhni chahiye." : "Notification nahi ban payi. Dobara try karo.");
+  };
+  const testServer = async () => {
+    try { await api("/notifications/test-inapp", { method: "POST" }); toast("Server ne test notification banayi. 25 second me phone par aayegi (app khuli rakho)."); }
+    catch (e) { toast(e.message); }
+  };
+
   if (inExpoGo) return (
     <Card>
-      <Text style={{ fontWeight: "800", color: C.ink }}>Phone notifications</Text>
-      <Meta>Aap Expo Go use kar rahe ho. Alert sirf tab dikhta hai jab app khula ho. Phone band/lock ho tab notification ke liye Roadmate ka APK install karo.</Meta>
+      <Text style={{ fontWeight: "800", color: C.ink }}>Phone notifications (Expo Go)</Text>
+      <Meta>Expo Go me phone ki screen par notification tabhi aati hai jab app khuli ho (iPhone par). Phone band/lock ho tab ke liye Roadmate ka APK chahiye.</Meta>
+      <Btn kind="ghost" title="Test: is phone par notification" onPress={testLocal} />
+      <Btn kind="ghost" title="Test: server se notification" onPress={testServer} />
     </Card>
   );
 
