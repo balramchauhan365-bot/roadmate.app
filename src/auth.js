@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import * as SecureStore from "expo-secure-store";
 import { api, loadToken, saveToken, setUnauthorizedHandler } from "./api";
-import { unregisterPush } from "./push";
+import { enableExpoGoLocal, showLocalNotification, unregisterPush } from "./push";
 
 const Ctx = createContext(null);
 export const useAuth = () => useContext(Ctx);
@@ -41,6 +41,8 @@ export function AuthProvider({ children }) {
   const login = async (mobile, password) => {
     const r = await api("/auth/login", { method: "POST", body: { mobile, password } });
     await save(r.user, r.token);
+    // Expo Go (iPhone): show a phone notification right after login. The real app gets this from the server.
+    enableExpoGoLocal().then((ok) => ok && showLocalNotification({ title: "Login ho gaya", message: `${r.user?.first_name || "Hello"}, Roadmate me aapka swagat hai.` })).catch(() => {});
   };
   const register = async (data) => {
     const r = await api("/auth/register", { method: "POST", body: data });
