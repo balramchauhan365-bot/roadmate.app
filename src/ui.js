@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Alert, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { C, statusTone } from "./theme";
 import { api, rows } from "./api";
 
@@ -29,6 +30,41 @@ export const Empty = ({ title, text }) => (
   <View style={{ alignItems: "center", padding: 32 }}>
     <Text style={{ fontSize: 16, fontWeight: "700", color: C.ink }}>{title}</Text>
     {!!text && <Text style={{ color: C.muted, textAlign: "center", marginTop: 6 }}>{text}</Text>}
+  </View>
+);
+
+// Home layout: greeting row + big headline + one hero card with a full-width blue button.
+export const HomeHeader = ({ name, headline }) => (
+  <View style={{ marginBottom: 20 }}>
+    <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 22 }}>
+      <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: C.primary, alignItems: "center", justifyContent: "center", marginRight: 12 }}>
+        <Ionicons name="navigate" size={20} color="#fff" />
+      </View>
+      <Text style={{ fontSize: 24, fontWeight: "800", color: C.ink }}>Hello, {name}!</Text>
+    </View>
+    <Text style={{ fontSize: 34, lineHeight: 40, fontWeight: "900", color: C.ink }}>{headline}</Text>
+  </View>
+);
+
+const HeroCell = ({ item }) => {
+  const inner = (<View><Text style={{ color: C.muted, fontSize: 16 }}>{item.label}</Text><Text style={{ color: C.ink, fontSize: 22, fontWeight: "700", marginTop: 2 }}>{item.value}</Text></View>);
+  return item.onPress ? <Pressable style={{ flex: 1 }} onPress={item.onPress}>{inner}</Pressable> : <View style={{ flex: 1 }}>{inner}</View>;
+};
+// rows: [{label, value, onPress?}] or [[left, right], ...] for two columns
+export const HeroCard = ({ rows, cta, onCta }) => (
+  <View style={{ marginBottom: 18, borderRadius: 24, borderWidth: 2, borderColor: C.primary, backgroundColor: C.field, overflow: "hidden" }}>
+    <View style={{ paddingHorizontal: 22 }}>
+      {rows.map((r, i) => (
+        <View key={i} style={{ flexDirection: "row", paddingVertical: 16, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
+          {Array.isArray(r) ? r.map((x, j) => (
+            <View key={j} style={{ flex: 1, flexDirection: "row" }}>{j > 0 && <View style={{ width: 1, backgroundColor: C.line, marginRight: 18 }} />}<HeroCell item={x} /></View>
+          )) : <HeroCell item={r} />}
+        </View>
+      ))}
+    </View>
+    <Pressable onPress={onCta} style={({ pressed }) => ({ backgroundColor: C.primary, paddingVertical: 18, alignItems: "center", opacity: pressed ? 0.8 : 1 })}>
+      <Text style={{ color: "#fff", fontSize: 20, fontWeight: "800" }}>{cta}</Text>
+    </Pressable>
   </View>
 );
 

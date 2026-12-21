@@ -4,7 +4,7 @@ import * as ImagePicker from "expo-image-picker";
 import * as DocumentPicker from "expo-document-picker";
 import { api, rows, fmtDateTime, money } from "../api";
 import { useAuth } from "../auth";
-import { Badge, Btn, Card, Empty, ListScreen, Meta, Page, Route, Spinner, Title, toast } from "../ui";
+import { Badge, Btn, Card, Empty, ListScreen, Meta, Page, Route, Spinner, Title, toast, HomeHeader, HeroCard } from "../ui";
 import { C } from "../theme";
 
 const STEPS = ["ASSIGNED", "PICKUP_STARTED", "PICKED_UP", "IN_TRANSIT", "DELIVERED"];
@@ -97,7 +97,7 @@ export function DriverHome({ navigation }) {
   const setAvail = async (st) => { try { await api(`/drivers/${me.id}/availability`, { method: "PATCH", body: { availability_status: st } }); reload(); } catch (e) { toast(e.message); } };
   return (
     <Page onRefresh={refresh} refreshing={refreshing}>
-      <Title sub="Aaj ke loads aur trips">Hello, {user.first_name}!</Title>
+      <HomeHeader name={user.first_name} headline={"Find your next load.\nDrive smarter."} />
       {(!me || me.verification_status !== "VERIFIED") && (
         <Card>
           <Text style={{ fontWeight: "800", color: C.ink, marginBottom: 6 }}>Getting started</Text>
@@ -111,10 +111,10 @@ export function DriverHome({ navigation }) {
           ))}
         </View>
       )}
-      <View style={{ flexDirection: "row", gap: 10 }}>
-        <Card style={{ flex: 1 }} onPress={() => navigation.navigate("Loads")}><Text style={{ fontSize: 28, fontWeight: "900", color: C.ink }}>{open.length}</Text><Meta>Loads for you</Meta></Card>
-        <Card style={{ flex: 1 }} onPress={() => navigation.navigate("Offers")}><Text style={{ fontSize: 28, fontWeight: "900", color: C.ink }}>{offers.length}</Text><Meta>New offers</Meta></Card>
-      </View>
+      <HeroCard cta="See loads for you" onCta={() => navigation.navigate("Loads")} rows={[
+        [{ label: "Loads for you", value: open.length, onPress: () => navigation.navigate("Loads") }, { label: "New offers", value: offers.length, onPress: () => navigation.navigate("Offers") }],
+        { label: "Active trip", value: active.length ? String(active[0].status).replace(/_/g, " ") : "None" },
+      ]} />
       <Text style={{ fontWeight: "800", fontSize: 16, color: C.ink, marginVertical: 8 }}>{active.length ? "Active trip" : "No active trip"}</Text>
       {active.slice(0, 1).map((t) => <TripCard key={t.id} t={t} onChange={reload} />)}
       {!active.length && <Empty title="Road par kuch nahi" text="Offer accept karein, trip yahan dikhega." />}

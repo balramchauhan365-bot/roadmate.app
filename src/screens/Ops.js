@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { api, rows, fmtDateTime, money } from "../api";
 import { useAuth } from "../auth";
-import { Badge, Btn, Card, ListScreen, Meta, Page, Route, Spinner, Title, confirm, toast } from "../ui";
+import { Badge, Btn, Card, ListScreen, Meta, Page, Route, Spinner, Title, confirm, toast, HomeHeader, HeroCard } from "../ui";
 import { TripCard } from "./Driver";
 import { C } from "../theme";
 
@@ -34,12 +34,12 @@ export function OpsHome({ navigation }) {
     const a = d.admin;
     return (
       <Page onRefresh={refresh} refreshing={refreshing}>
-        <Title sub="Platform overview">Hello, {user.first_name}!</Title>
-        <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between" }}>
-          <Kpi label="Users" value={a.total_users} /><Kpi label="Companies" value={a.total_companies} />
-          <Kpi label="Drivers" value={a.total_drivers} /><Kpi label="Vehicles" value={a.total_vehicles} />
-          <Kpi label="Freight" value={a.total_freights} onPress={go("Freight")} /><Kpi label="Trips" value={a.total_trips} onPress={go("Trips")} />
-        </View>
+        <HomeHeader name={user.first_name} headline={"Every load,\nevery mile."} />
+        <HeroCard cta="View freight" onCta={go("Freight")} rows={[
+          [{ label: "Users", value: a.total_users }, { label: "Companies", value: a.total_companies }],
+          [{ label: "Drivers", value: a.total_drivers }, { label: "Vehicles", value: a.total_vehicles }],
+          [{ label: "Freight", value: a.total_freights, onPress: go("Freight") }, { label: "Trips", value: a.total_trips, onPress: go("Trips") }],
+        ]} />
         <Meta>Company / driver / vehicle verification ke liye website use karein.</Meta>
       </Page>
     );
@@ -47,13 +47,11 @@ export function OpsHome({ navigation }) {
   const live = d.trips.filter((t) => !["CLOSED", "CANCELLED", "DELIVERED"].includes(t.status));
   return (
     <Page onRefresh={refresh} refreshing={refreshing}>
-      <Title sub="Aapka kaam ek nazar me">Hello, {user.first_name}!</Title>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between" }}>
-        <Kpi label="Open freight" value={d.freights.filter((f) => ["DRAFT", "PUBLISHED"].includes(f.status)).length} onPress={go("Freight")} />
-        <Kpi label="Live trips" value={live.length} onPress={go("Trips")} />
-        <Kpi label="Pending offers" value={d.asg.filter((a) => ["OFFERED", "REQUESTED", "ACCEPTED"].includes(a.status)).length} onPress={go("Assignments")} />
-        <Kpi label="Total freight" value={d.freights.length} onPress={go("Freight")} />
-      </View>
+      <HomeHeader name={user.first_name} headline={"Move every load,\nkeep it on record."} />
+      <HeroCard cta="View freight" onCta={go("Freight")} rows={[
+        [{ label: "Open freight", value: d.freights.filter((f) => ["DRAFT", "PUBLISHED"].includes(f.status)).length, onPress: go("Freight") }, { label: "Live trips", value: live.length, onPress: go("Trips") }],
+        [{ label: "Pending offers", value: d.asg.filter((a) => ["OFFERED", "REQUESTED", "ACCEPTED"].includes(a.status)).length, onPress: go("Assignments") }, { label: "Total freight", value: d.freights.length, onPress: go("Freight") }],
+      ]} />
     </Page>
   );
 }
