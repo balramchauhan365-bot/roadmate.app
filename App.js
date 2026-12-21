@@ -20,7 +20,14 @@ const navRef = createNavigationContainerRef();
 const Tab = createBottomTabNavigator();
 
 const icon = (name) => ({ color, size }) => <Ionicons name={name} color={color} size={size} />;
-const tabOpts = { headerStyle: { backgroundColor: C.primary }, headerTintColor: "#fff", tabBarActiveTintColor: C.primary };
+// Dark theme with a floating pill-shaped tab bar (same look on Android and iPhone).
+const tabOpts = {
+  headerStyle: { backgroundColor: C.bg, shadowOpacity: 0, elevation: 0 }, headerTintColor: C.ink, headerTitleStyle: { fontWeight: "800" },
+  sceneStyle: { backgroundColor: C.bg },
+  tabBarActiveTintColor: C.accent, tabBarInactiveTintColor: C.muted, tabBarActiveBackgroundColor: C.barActive,
+  tabBarLabelStyle: { fontSize: 11, fontWeight: "700" }, tabBarItemStyle: { borderRadius: 27, marginVertical: 6, marginHorizontal: 2 },
+  tabBarStyle: { position: "absolute", left: 16, right: 16, bottom: 18, height: 66, borderRadius: 33, backgroundColor: C.bar, borderTopWidth: 0, elevation: 12, shadowColor: "#000", shadowOpacity: 0.35, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, paddingHorizontal: 6 },
+};
 
 function DriverTabs() {
   return (

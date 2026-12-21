@@ -97,7 +97,7 @@ export function DriverHome({ navigation }) {
   const setAvail = async (st) => { try { await api(`/drivers/${me.id}/availability`, { method: "PATCH", body: { availability_status: st } }); reload(); } catch (e) { toast(e.message); } };
   return (
     <Page onRefresh={refresh} refreshing={refreshing}>
-      <Title sub="Aaj ke loads aur trips">Hi, {user.first_name}</Title>
+      <Title sub="Aaj ke loads aur trips">Hello, {user.first_name}!</Title>
       {(!me || me.verification_status !== "VERIFIED") && (
         <Card>
           <Text style={{ fontWeight: "800", color: C.ink, marginBottom: 6 }}>Getting started</Text>

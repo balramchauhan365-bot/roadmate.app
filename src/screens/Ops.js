@@ -34,7 +34,7 @@ export function OpsHome({ navigation }) {
     const a = d.admin;
     return (
       <Page onRefresh={refresh} refreshing={refreshing}>
-        <Title sub="Platform overview">Hi, {user.first_name}</Title>
+        <Title sub="Platform overview">Hello, {user.first_name}!</Title>
         <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between" }}>
           <Kpi label="Users" value={a.total_users} /><Kpi label="Companies" value={a.total_companies} />
           <Kpi label="Drivers" value={a.total_drivers} /><Kpi label="Vehicles" value={a.total_vehicles} />
@@ -47,7 +47,7 @@ export function OpsHome({ navigation }) {
   const live = d.trips.filter((t) => !["CLOSED", "CANCELLED", "DELIVERED"].includes(t.status));
   return (
     <Page onRefresh={refresh} refreshing={refreshing}>
-      <Title sub="Aapka kaam ek nazar me">Hi, {user.first_name}</Title>
+      <Title sub="Aapka kaam ek nazar me">Hello, {user.first_name}!</Title>
       <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between" }}>
         <Kpi label="Open freight" value={d.freights.filter((f) => ["DRAFT", "PUBLISHED"].includes(f.status)).length} onPress={go("Freight")} />
         <Kpi label="Live trips" value={live.length} onPress={go("Trips")} />
