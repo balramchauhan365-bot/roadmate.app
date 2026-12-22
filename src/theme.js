@@ -1,7 +1,6 @@
 export const C = {
-  bg: "#101319", card: "#1A1F27", ink: "#FFFFFF", muted: "#9AA4B2", line: "#2A313B",
-  primary: "#0B6EFD", primaryText: "#FFFFFF", gold: "#F2A900", good: "#2BC36B", bad: "#FF5C5C", warn: "#FFA62B",
-  field: "#0C0F14", bar: "#1E242D", barActive: "#2A313B", accent: "#4C9BFF",
+  bg: "#F4F6F8", card: "#FFFFFF", ink: "#0F1F2E", muted: "#6B7A89", line: "#E3E8ED",
+  primary: "#0B3D5C", primaryText: "#FFFFFF", gold: "#F2A900", good: "#1E9E5A", bad: "#D64545", warn: "#E08A00",
 };
 export const statusTone = (s = "") => {
   if (["VERIFIED", "ACCEPTED", "ASSIGNED", "DELIVERED", "CLOSED", "COMPLETED", "PUBLISHED", "PAID", "AVAILABLE"].includes(s)) return C.good;

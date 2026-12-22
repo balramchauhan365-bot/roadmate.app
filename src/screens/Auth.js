@@ -24,11 +24,11 @@ export default function AuthScreen({ route, navigation }) {
   };
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.bg }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.primary }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: "center", padding: 20 }} keyboardShouldPersistTaps="handled">
         <Text style={{ color: "#fff", fontSize: 32, fontWeight: "900" }}>Roadmate</Text>
-        <Text style={{ color: C.muted, marginBottom: 20 }}>Every load, every mile, on record.</Text>
-        <View style={{ backgroundColor: C.card, borderRadius: 22, padding: 18, borderWidth: 1, borderColor: C.primary }}>
+        <Text style={{ color: "#B9CFDE", marginBottom: 20 }}>Every load, every mile, on record.</Text>
+        <View style={{ backgroundColor: "#fff", borderRadius: 18, padding: 18 }}>
           <Text style={{ fontSize: 22, fontWeight: "800", color: C.ink, marginBottom: 14 }}>{isLogin ? "Welcome back" : "Create your account"}</Text>
           {!isLogin && (
             <>

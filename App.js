@@ -12,6 +12,7 @@ import { C } from "./src/theme";
 import AuthScreen from "./src/screens/Auth";
 import { DriverHome, DriverLoads, DriverOffers, DriverTrips } from "./src/screens/Driver";
 import { OpsHome, OpsFreight, OpsAssignments, OpsTrips } from "./src/screens/Ops";
+import Rides from "./src/screens/Rides";
 import { More, Notifications } from "./src/screens/Common";
 import { enableExpoGoLocal, ensureRegistered, getPushStatus, inExpoGo, listenForTaps, showLocalNotification, startPolling } from "./src/push";
 
@@ -20,14 +21,7 @@ const navRef = createNavigationContainerRef();
 const Tab = createBottomTabNavigator();
 
 const icon = (name) => ({ color, size }) => <Ionicons name={name} color={color} size={size} />;
-// Dark theme with a floating pill-shaped tab bar (same look on Android and iPhone).
-const tabOpts = {
-  headerStyle: { backgroundColor: C.bg, shadowOpacity: 0, elevation: 0 }, headerTintColor: C.ink, headerTitleStyle: { fontWeight: "800" },
-  sceneStyle: { backgroundColor: C.bg },
-  tabBarActiveTintColor: C.accent, tabBarInactiveTintColor: C.muted, tabBarActiveBackgroundColor: C.barActive,
-  tabBarLabelStyle: { fontSize: 11, fontWeight: "700" }, tabBarItemStyle: { borderRadius: 27, marginVertical: 6, marginHorizontal: 2 },
-  tabBarStyle: { position: "absolute", left: 16, right: 16, bottom: 18, height: 66, borderRadius: 33, backgroundColor: C.bar, borderTopWidth: 0, elevation: 12, shadowColor: "#000", shadowOpacity: 0.35, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, paddingHorizontal: 6 },
-};
+const tabOpts = { headerStyle: { backgroundColor: C.primary }, headerTintColor: "#fff", tabBarActiveTintColor: C.primary };
 
 function DriverTabs() {
   return (
@@ -35,6 +29,7 @@ function DriverTabs() {
       <Tab.Screen name="Home" component={DriverHome} options={{ tabBarIcon: icon("home") }} />
       <Tab.Screen name="Loads" component={DriverLoads} options={{ tabBarIcon: icon("cube") }} />
       <Tab.Screen name="Offers" component={DriverOffers} options={{ tabBarIcon: icon("mail") }} />
+      <Tab.Screen name="Share" component={Rides} options={{ tabBarIcon: icon("git-merge") }} />
       <Tab.Screen name="Trips" component={DriverTrips} options={{ tabBarIcon: icon("navigate") }} />
       <Tab.Screen name="Me" component={More} options={{ tabBarIcon: icon("person") }} />
     </Tab.Navigator>
@@ -46,6 +41,7 @@ function OpsTabs() {
       <Tab.Screen name="Home" component={OpsHome} options={{ tabBarIcon: icon("home") }} />
       <Tab.Screen name="Freight" component={OpsFreight} options={{ tabBarIcon: icon("cube") }} />
       <Tab.Screen name="Assignments" component={OpsAssignments} options={{ tabBarIcon: icon("people") }} />
+      {useAuth().user?.role !== "ADMIN" && <Tab.Screen name="Share" component={Rides} options={{ tabBarIcon: icon("git-merge") }} />}
       <Tab.Screen name="Trips" component={OpsTrips} options={{ tabBarIcon: icon("navigate") }} />
       <Tab.Screen name="More" component={More} options={{ tabBarIcon: icon("menu") }} />
     </Tab.Navigator>
