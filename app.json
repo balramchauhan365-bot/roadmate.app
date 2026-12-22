@@ -1,51 +1,60 @@
 {
-  "expo": {
-    "name": "Roadmate",
-    "slug": "roadmate",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/icon-roadmate.png",
-    "userInterfaceStyle": "dark",
-    "splash": {
-      "image": "./assets/icon-roadmate.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#0B3D5C"
-    },
-    "ios": {
-      "supportsTablet": false,
-      "bundleIdentifier": "com.roadmate.app",
-      "infoPlist": {
-        "NSCameraUsageDescription": "Proof of delivery ki photo lene ke liye",
-        "NSPhotoLibraryUsageDescription": "Proof of delivery photo chunne ke liye"
-      }
-    },
-    "android": {
-      "package": "com.roadmate.app",
-      "adaptiveIcon": {
-        "backgroundColor": "#0B3D5C",
-        "foregroundImage": "./assets/icon-roadmate.png"
-      },
-      "permissions": [
-        "POST_NOTIFICATIONS"
-      ]
-    },
-    "plugins": [
-      "expo-secure-store",
-      "expo-image-picker",
-      "expo-document-picker",
-      "expo-status-bar",
-      [
-        "expo-notifications",
-        {
-          "color": "#0B3D5C",
-          "defaultChannel": "default"
-        }
-      ]
-    ],
-    "extra": {
-      "eas": {
-        "projectId": "a8f88d32-3af4-4834-9761-f9271db15dd5"
-      }
-    }
-  }
+    "expo":  {
+                 "name":  "Roadmate",
+                 "slug":  "roadmate",
+                 "version":  "1.0.0",
+                 "orientation":  "portrait",
+                 "icon":  "./assets/icon-roadmate.png",
+                 "userInterfaceStyle":  "dark",
+                 "splash":  {
+                                "image":  "./assets/icon-roadmate.png",
+                                "resizeMode":  "contain",
+                                "backgroundColor":  "#0B3D5C"
+                            },
+                 "ios":  {
+                             "supportsTablet":  false,
+                             "bundleIdentifier":  "com.roadmate.app",
+                             "infoPlist":  {
+                                               "NSCameraUsageDescription":  "Proof of delivery ki photo lene ke liye",
+                                               "NSPhotoLibraryUsageDescription":  "Proof of delivery photo chunne ke liye"
+                                           }
+                         },
+                 "android":  {
+                                 "package":  "com.roadmate.app",
+                                 "adaptiveIcon":  {
+                                                      "backgroundColor":  "#0B3D5C",
+                                                      "foregroundImage":  "./assets/icon-roadmate.png"
+                                                  },
+                                 "permissions":  [
+                                                     "POST_NOTIFICATIONS",
+                                                     "android.permission.POST_NOTIFICATIONS",
+                                                     "android.permission.RECORD_AUDIO"
+                                                 ],
+                                 "googleServicesFile":  "./google-services.json"
+                             },
+                 "plugins":  [
+                                 "expo-secure-store",
+                                 "expo-image-picker",
+                                 "expo-document-picker",
+                                 "expo-status-bar",
+                                 [
+                                     "expo-notifications",
+                                     {
+                                         "color":  "#0B3D5C",
+                                         "defaultChannel":  "default"
+                                     }
+                                 ]
+                             ],
+                 "extra":  {
+                               "eas":  {
+                                           "projectId":  "a8f88d32-3af4-4834-9761-f9271db15dd5"
+                                       }
+                           },
+                 "runtimeVersion":  {
+                                        "policy":  "sdkVersion"
+                                    },
+                 "updates":  {
+                                 "url":  "https://u.expo.dev/a8f88d32-3af4-4834-9761-f9271db15dd5"
+                             }
+             }
 }
