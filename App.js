@@ -13,6 +13,7 @@ import AuthScreen from "./src/screens/Auth";
 import { DriverHome, DriverLoads, DriverOffers, DriverTrips } from "./src/screens/Driver";
 import { OpsHome, OpsFreight, OpsAssignments, OpsTrips } from "./src/screens/Ops";
 import Rides from "./src/screens/Rides";
+import Requirements from "./src/screens/Requirements";
 import { More, Notifications } from "./src/screens/Common";
 import { enableExpoGoLocal, ensureRegistered, getPushStatus, inExpoGo, listenForTaps, showLocalNotification, startPolling } from "./src/push";
 
@@ -27,6 +28,7 @@ function DriverTabs() {
   return (
     <Tab.Navigator screenOptions={tabOpts}>
       <Tab.Screen name="Home" component={DriverHome} options={{ tabBarIcon: icon("home") }} />
+      <Tab.Screen name="Requests" component={Requirements} options={{ tabBarIcon: icon("call") }} />
       <Tab.Screen name="Loads" component={DriverLoads} options={{ tabBarIcon: icon("cube") }} />
       <Tab.Screen name="Offers" component={DriverOffers} options={{ tabBarIcon: icon("mail") }} />
       <Tab.Screen name="Share" component={Rides} options={{ tabBarIcon: icon("git-merge") }} />
@@ -39,6 +41,7 @@ function OpsTabs() {
   return (
     <Tab.Navigator screenOptions={tabOpts}>
       <Tab.Screen name="Home" component={OpsHome} options={{ tabBarIcon: icon("home") }} />
+      {useAuth().user?.role === "TRANSPORTER" && <Tab.Screen name="Requests" component={Requirements} options={{ tabBarIcon: icon("call") }} />}
       <Tab.Screen name="Freight" component={OpsFreight} options={{ tabBarIcon: icon("cube") }} />
       <Tab.Screen name="Assignments" component={OpsAssignments} options={{ tabBarIcon: icon("people") }} />
       {useAuth().user?.role !== "ADMIN" && <Tab.Screen name="Share" component={Rides} options={{ tabBarIcon: icon("git-merge") }} />}
@@ -48,6 +51,15 @@ function OpsTabs() {
   );
 }
 
+function UserTabs() {
+  return (
+    <Tab.Navigator screenOptions={tabOpts}>
+      <Tab.Screen name="Requirement" component={Requirements} options={{ tabBarIcon: icon("add-circle") }} />
+      <Tab.Screen name="Booking" component={Rides} options={{ tabBarIcon: icon("git-merge") }} />
+      <Tab.Screen name="Me" component={More} options={{ tabBarIcon: icon("person") }} />
+    </Tab.Navigator>
+  );
+}
 function Root() {
   const { user, ready } = useAuth();
   if (!ready) return <Spinner />;
@@ -55,7 +67,7 @@ function Root() {
     <Stack.Navigator>
       {user ? (
         <>
-          <Stack.Screen name="Main" component={user.role === "DRIVER" ? DriverTabs : OpsTabs} options={{ headerShown: false }} />
+          <Stack.Screen name="Main" component={user.role === "DRIVER" ? DriverTabs : user.role === "USER" ? UserTabs : OpsTabs} options={{ headerShown: false }} />
           <Stack.Screen name="Notifications" component={Notifications} options={{ headerStyle: { backgroundColor: C.primary }, headerTintColor: "#fff" }} />
         </>
       ) : (

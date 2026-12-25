@@ -4,7 +4,7 @@ import { useAuth } from "../auth";
 import { Btn, Field } from "../ui";
 import { C } from "../theme";
 
-const ROLES = [["TRANSPORTER", "Transporter", "Fleet, bilty aur trips manage karo"], ["BROKER", "Broker", "Loads post karo aur track karo"], ["DRIVER", "Driver", "Loads dhundo aur trip chalao"]];
+const ROLES = [["TRANSPORTER", "Transporter", "Fleet, bilty aur trips manage karo"], ["BROKER", "Broker", "Loads post karo aur track karo"], ["DRIVER", "Driver", "Loads dhundo aur trip chalao"], ["USER", "User", "Apni requirement ya booking daalo"]];
 
 export default function AuthScreen({ route, navigation }) {
   const isLogin = route.name === "Login";

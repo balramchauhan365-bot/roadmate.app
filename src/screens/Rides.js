@@ -20,7 +20,7 @@ const Section = ({ icon, title, open, onPress }) => (
 
 export default function Rides() {
   const { user } = useAuth();
-  const canBook = user.role !== "DRIVER", canPost = user.role !== "BROKER";
+  const canBook = user.role !== "DRIVER", canPost = ["DRIVER", "TRANSPORTER"].includes(user.role);
   const [open, setOpen] = useState("");
   const [route, setRoute] = useState([]);
   const [f, setF] = useState({});
